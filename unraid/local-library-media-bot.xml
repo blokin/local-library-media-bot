@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>local-library-media-bot</Name>
+  <Repository>ghcr.io/blokin/local-library-media-bot:latest</Repository>
+  <Registry>https://github.com/blokin/local-library-media-bot/pkgs/container/local-library-media-bot</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/blokin/local-library-media-bot/issues</Support>
+  <Project>https://github.com/blokin/local-library-media-bot</Project>
+  <Overview>A Discord music bot that plays from your own music folder, Plex or Jellyfin, and can fetch missing songs through your Prowlarr and SABnzbd.</Overview>
+  <Category>MediaApp:Music</Category>
+  <WebUI>http://[IP]:[PORT:8790]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/blokin/local-library-media-bot/main/unraid/local-library-media-bot.xml</TemplateURL>
+  <Config Name="Setup page port" Target="8790" Default="8790" Mode="tcp" Description="Port of the setup page. Do not open it to the internet." Type="Port" Display="always" Required="true" Mask="false">8790</Config>
+  <Config Name="Settings" Target="/data" Default="/mnt/user/appdata/local-library-media-bot" Mode="rw" Description="Where the app keeps its settings and keys." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/local-library-media-bot</Config>
+  <Config Name="Music" Target="/music" Default="" Mode="rw" Description="Your music folder. The bot plays from here and saves requested songs here." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Completed downloads" Target="/downloads" Default="" Mode="rw" Description="For song requests: the folder SABnzbd saves finished downloads to." Type="Path" Display="always" Required="false" Mask="false"/>
+</Container>

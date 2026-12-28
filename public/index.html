@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local Library Media Bot</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Local Library Media Bot</h1>
+
+      <form id="password-form" hidden>
+        <p id="password-intro"></p>
+        <label>Password <input name="password" type="password" required minlength="8" /></label>
+        <button>Continue</button>
+        <p class="result" role="status"></p>
+      </form>
+
+      <div id="settings" hidden>
+        <p id="bot-status" role="status"></p>
+        <form id="settings-form">
+          <fieldset>
+            <legend>Discord</legend>
+            <ol>
+              <li>
+                In the
+                <a href="https://discord.com/developers/applications" target="_blank" rel="noreferrer">Discord developer page</a>,
+                create an application.
+              </li>
+              <li>Open its Bot page, press Reset Token, and paste the token here.</li>
+              <li>Save. An invite link for your bot appears at the top of this page.</li>
+            </ol>
+            <label>Bot token <input name="discord.token" type="password" autocomplete="off" /></label>
+          </fieldset>
+
+          <fieldset data-service="folders">
+            <legend>Music folder</legend>
+            <label>Folder <input name="folders.music" placeholder="/music" /></label>
+            <p>
+              The bot plays from here, and new songs are saved here. In Docker, use the path inside the container.
+            </p>
+            <p id="music-status" role="status"></p>
+            <button type="button" class="test">Test folders</button>
+            <button type="button" id="scan">Scan now</button>
+            <p class="result" role="status"></p>
+          </fieldset>
+
+          <h2>Media servers</h2>
+          <p>Optional. Connect one if your music isn't in a folder this app can reach.</p>
+
+          <fieldset data-service="plex">
+            <legend>Plex</legend>
+            <label>Address <input name="plex.url" type="url" placeholder="http://192.168.1.10:32400" /></label>
+            <label>Token <input name="plex.token" type="password" autocomplete="off" /></label>
+            <p>
+              <a href="https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/" target="_blank" rel="noreferrer">How to find your Plex token</a>
+            </p>
+            <button type="button" class="test">Test Plex</button>
+            <p class="result" role="status"></p>
+          </fieldset>
+
+          <fieldset data-service="jellyfin">
+            <legend>Jellyfin</legend>
+            <label>Address <input name="jellyfin.url" type="url" placeholder="http://192.168.1.10:8096" /></label>
+            <label>API key <input name="jellyfin.apiKey" type="password" autocomplete="off" /></label>
+            <p>Make a key in Jellyfin under Dashboard, API Keys.</p>
+            <button type="button" class="test">Test Jellyfin</button>
+            <p class="result" role="status"></p>
+          </fieldset>
+
+          <h2>Song requests</h2>
+          <p>Optional. Fill in all three sections, and the music folder above, to let people request songs you don't have.</p>
+
+          <fieldset data-service="prowlarr">
+            <legend>Prowlarr</legend>
+            <label>Address <input name="prowlarr.url" type="url" placeholder="http://192.168.1.10:9696" /></label>
+            <label>API key <input name="prowlarr.apiKey" type="password" autocomplete="off" /></label>
+            <p>The key is in Prowlarr under Settings, General.</p>
+            <button type="button" class="test">Test Prowlarr</button>
+            <p class="result" role="status"></p>
+          </fieldset>
+
+          <fieldset data-service="sabnzbd">
+            <legend>SABnzbd</legend>
+            <label>Address <input name="sabnzbd.url" type="url" placeholder="http://192.168.1.10:8080" /></label>
+            <label>API key <input name="sabnzbd.apiKey" type="password" autocomplete="off" /></label>
+            <p>Use the API key from SABnzbd's Config, General page, not the NZB key.</p>
+            <label>Category (optional) <input name="sabnzbd.category" /></label>
+            <button type="button" class="test">Test SABnzbd</button>
+            <p class="result" role="status"></p>
+          </fieldset>
+
+          <fieldset data-service="requests">
+            <legend>Request options</legend>
+            <label>SABnzbd's completed downloads folder <input name="folders.downloads" placeholder="/downloads" /></label>
+            <p>The path as this app sees it. In Docker, that is the path inside the container.</p>
+            <label>
+              Preferred quality
+              <select name="quality">
+                <option value="lossless">Lossless (FLAC)</option>
+                <option value="small">Smaller and faster (MP3)</option>
+              </select>
+            </label>
+            <label>Requests per person per day <input name="requestsPerDay" type="number" min="0" max="1000" required /></label>
+          </fieldset>
+
+          <p>Leave a key blank to keep the saved one. Clear an address to disconnect that service.</p>
+          <button>Save and restart the bot</button>
+          <p class="result" id="save-result" role="status"></p>
+        </form>
+        <button type="button" id="logout">Sign out</button>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+services:
+  local-library-media-bot:
+    image: ghcr.io/blokin/local-library-media-bot:latest
+    container_name: local-library-media-bot
+    ports:
+      - "8790:8790"
+    volumes:
+      - local-library-media-bot-data:/data
+      # Must be readable by the user below, and writable for song requests.
+      - /path/to/music:/music
+      # Only needed for song requests.
+      - /path/to/sabnzbd/complete:/downloads
+    user: "99:100"  # the owner of those folders; 99:100 is Unraid's default
+    restart: unless-stopped
+
+volumes:
+  local-library-media-bot-data:
